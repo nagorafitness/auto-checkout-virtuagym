@@ -1,0 +1,27 @@
+name: Auto Checkout Virtuagym
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
+        run: pip install requests
+      - name: Run auto checkout
+        env:
+          CLUB_ID: ${{ secrets.CLUB_ID }}
+          API_KEY: ${{ secrets.API_KEY }}
+          CLUB_SECRET: ${{ secrets.CLUB_SECRET }}
+          OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+          OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+          UMBRAL_MINUTOS: ${{ secrets.UMBRAL_MINUTOS }}
+        run: python auto_checkout.py
