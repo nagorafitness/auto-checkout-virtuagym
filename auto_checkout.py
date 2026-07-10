@@ -16,12 +16,17 @@ from datetime import datetime, timezone
 # ============================================================
 import os
 
-CLUB_ID = os.environ.get('CLUB_ID', '90508')
-API_KEY = os.environ.get('API_KEY', 'L0vWJF4mo40D516ycVCNE3FShrEaf4l0l85o8iyJv2')
-CLUB_SECRET = os.environ.get('CLUB_SECRET', 'CS-90508-ACCESS-MZVT21MQOwIJzo24uWgmJQLUb')
-OAUTH_CLIENT_ID = os.environ.get('OAUTH_CLIENT_ID', 'vg-club-90508')
-OAUTH_CLIENT_SECRET = os.environ.get('OAUTH_CLIENT_SECRET', 'DSt0gluhlpZLqtPD4HZKLSEwfAdRhqpc')
+CLUB_ID = os.environ.get('CLUB_ID')
+API_KEY = os.environ.get('API_KEY')
+CLUB_SECRET = os.environ.get('CLUB_SECRET')
+OAUTH_CLIENT_ID = os.environ.get('OAUTH_CLIENT_ID')
+OAUTH_CLIENT_SECRET = os.environ.get('OAUTH_CLIENT_SECRET')
 UMBRAL_MINUTOS = int(os.environ.get('UMBRAL_MINUTOS', '75'))
+
+# Verificar que las credenciales están configuradas
+if not all([CLUB_ID, API_KEY, CLUB_SECRET, OAUTH_CLIENT_ID, OAUTH_CLIENT_SECRET]):
+    print('[ERROR] Faltan credenciales. Configúralas como variables de entorno o secrets de GitHub.')
+    sys.exit(1)
 DRY_RUN = '--dry-run' in sys.argv
 
 # ============================================================
