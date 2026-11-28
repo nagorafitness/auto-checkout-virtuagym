@@ -1,0 +1,19 @@
+name: Probe web (temporal)
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ver si el runner llega al hosting
+        run: |
+          echo "IP del runner: $(curl -s https://ifconfig.me)"
+          for u in https://nagorafitness.com/ https://nagorafitness.com/wp-json/nagora/v1/autochk; do
+            echo "--- $u"
+            curl -sk -m 25 -o /tmp/o -w "  http=%{http_code} tiempo=%{time_total}s bytes=%{size_download}\n" "$u" || echo "  ERROR de red"
+            head -c 200 /tmp/o; echo
+          done
+      - name: Ver si llega la API del kit
+        run: |
+          curl -sk -m 25 -o /tmp/k -w "kit status http=%{http_code}\n" -X POST https://nagorafitness.com/wp-json/nagora-kit/v1/status -H "X-Nagora-Token: prueba" || echo "ERROR de red"
+          head -c 200 /tmp/k; echo
